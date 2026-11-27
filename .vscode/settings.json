@@ -1,3 +1,11 @@
 {
-    "cmake.sourceDirectory": "/home/cole/repos/Mon-Key/"
+    "cmake.sourceDirectory": "/home/cole/repos/Mon-Key/",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build/ninja-debug",
+        "--background-index",
+        "--clang-tidy",
+        "--header-insertion=iwyu",
+        "--completion-style=detailed",
+        "--query-driver=/usr/bin/arm-none-eabi-gcc,/usr/bin/arm-none-eabi-g++"
+  ]
 }

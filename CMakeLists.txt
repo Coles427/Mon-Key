@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(Mon-Key)
+project(Mon-Key C CXX ASM)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -24,6 +24,9 @@ set(FREERTOS_PORT "GCC_ARM_CM4_MPU" CACHE STRING "" FORCE)
 
 # Adding the FreeRTOS-Kernel subdirectory
 add_subdirectory(${FREERTOS_KERNEL_PATH} FreeRTOS-Kernel)
+
+include(cmake/nrfx.cmake)
+include(cmake/report-size.cmake)
 
 ########################################################################
 # Overall Compile Options
@@ -66,6 +69,7 @@ target_compile_options(freertos_kernel PRIVATE
 
 add_subdirectory(./src)
 
-target_link_libraries(Mon-Key freertos_kernel freertos_config)
+target_link_libraries(Mon-Key freertos_kernel freertos_config nrfx_drivers)
+nrfx_target_link_options(Mon-Key)
 
 set_property(TARGET freertos_kernel PROPERTY C_STANDARD 90)
