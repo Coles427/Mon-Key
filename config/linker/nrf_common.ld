@@ -509,3 +509,18 @@ SECTIONS
     TotalFlashUsed = CodeFlashUsed + DataInitFlashUsed;
     ASSERT(TotalFlashUsed <= LENGTH(FLASH), "region FLASH overflowed with .data and user data")
 }
+
+/* project addition: the nrfx startup file's vector table calls these three
+ * names directly and defines them as weak do-nothing stubs. FreeRTOS's
+ * GCC/ARM_CM4_MPU port exposes its real handlers under the vPort.../xPort...
+ * names instead, so without this the vector table keeps the weak stubs and
+ * the scheduler never starts. A plain assignment (not PROVIDE, which only
+ * takes effect when a name is completely undefined -- a weak definition
+ * still counts as defined) overrides the weak symbol with no
+ * multiple-definition error. This makes the vector table hold
+ * vPortSVCHandler/xPortPendSVHandler's addresses exactly (Direct Routing),
+ * which is also what xPortStartScheduler()'s configCHECK_HANDLER_INSTALLATION
+ * assert requires. */
+SVC_Handler = vPortSVCHandler;
+PendSV_Handler = xPortPendSVHandler;
+SysTick_Handler = xPortSysTickHandler;

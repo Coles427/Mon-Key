@@ -311,23 +311,32 @@
 /* Interrupt nesting behaviour configuration. *********************************/
 /******************************************************************************/
 
+/* The nRF52840 (like the rest of the nRF52 family) implements only the top
+ * 3 of the NVIC's 8 priority bits (__NVIC_PRIO_BITS in nrf52840.h); the
+ * other 5 bits don't exist in hardware and always read back as 0. The two
+ * macros below must be expressed in terms of this, not left at the
+ * out-of-the-box template default of 0: xPortStartScheduler() asserts that
+ * configMAX_SYSCALL_INTERRUPT_PRIORITY is nonzero after masking to the
+ * bits the hardware actually implements, which a raw 0 can never satisfy. */
+#define configPRIO_BITS                          3
+
 /* configKERNEL_INTERRUPT_PRIORITY sets the priority of the tick and context
  * switch performing interrupts.  Not supported by all FreeRTOS ports.  See
  * https://www.freertos.org/RTOS-Cortex-M3-M4.html for information specific to
- * ARM Cortex-M devices. */
-#define configKERNEL_INTERRUPT_PRIORITY          0
+ * ARM Cortex-M devices. Set to the lowest possible priority so the tick/
+ * PendSV interrupts never preempt anything else. */
+#define configKERNEL_INTERRUPT_PRIORITY          ( 7 << ( 8 - configPRIO_BITS ) )
 
 /* configMAX_SYSCALL_INTERRUPT_PRIORITY sets the interrupt priority above which
  * FreeRTOS API calls must not be made.  Interrupts above this priority are
- * never disabled, so never delayed by RTOS activity.  The default value is set
- * to the highest interrupt priority (0).  Not supported by all FreeRTOS ports.
- * See https://www.freertos.org/RTOS-Cortex-M3-M4.html for information specific
- * to ARM Cortex-M devices. */
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY     0
+ * never disabled, so never delayed by RTOS activity. Not supported by all
+ * FreeRTOS ports. See https://www.freertos.org/RTOS-Cortex-M3-M4.html for
+ * information specific to ARM Cortex-M devices. */
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY     ( 5 << ( 8 - configPRIO_BITS ) )
 
 /* Another name for configMAX_SYSCALL_INTERRUPT_PRIORITY - the name used depends
  * on the FreeRTOS port. */
-#define configMAX_API_CALL_INTERRUPT_PRIORITY    0
+#define configMAX_API_CALL_INTERRUPT_PRIORITY    configMAX_SYSCALL_INTERRUPT_PRIORITY
 
 /******************************************************************************/
 /* Hook and callback function related definitions. ****************************/

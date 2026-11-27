@@ -1,0 +1,14 @@
+:name: Mon-Key nRF52840-DK
+
+using sysbus
+mach create "mon-key"
+
+machine LoadPlatformDescription @platforms/boards/nrf52840dk_nrf52840.repl
+
+$bin ?= @build/ninja-debug/src/Mon-Key.elf
+
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+runMacro $reset

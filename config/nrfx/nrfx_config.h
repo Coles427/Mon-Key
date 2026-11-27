@@ -12,6 +12,10 @@
  * clock source being started. */
 #define NRFX_CLOCK_ENABLED 1
 
+/* UARTE0 backs printf's stdout (see src/main.cpp); enabled here rather than
+ * relying on the per-SoC template's default of 0. */
+#define NRFX_UARTE_ENABLED 1
+
 #include <nrfx_config_common.h>
 #include <nrfx_config_nrf52840.h>
 
