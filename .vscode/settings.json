@@ -7,5 +7,13 @@
         "--header-insertion=iwyu",
         "--completion-style=detailed",
         "--query-driver=/usr/bin/arm-none-eabi-gcc,/usr/bin/arm-none-eabi-g++"
-  ]
+],
+"ac6-splat.splatProjectPath": "/home/cole/repos/Mon-Key",
+"VsCodeTaskButtons.tasks": [
+    {
+        "label": "$(play) Run Splat",
+        "task": "Run Splat",
+        "tooltip": "Run the Splat Renode simulation (builds first via the Compile task)"
+    }
+]
 }

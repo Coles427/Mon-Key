@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "windows": {
+        "options": {
+            "shell": {
+                "executable": "cmd.exe",
+                "args": [
+                    "/d",
+                    "/c"
+                ]
+            }
+        }
+    },
+    "tasks": [
+        {
+            "label": "Compile",
+            "type": "shell",
+            "command": "cmake --preset ninja-debug && cmake --build --preset build-debug",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run Splat",
+            "type": "process",
+            "command": "${command:splat.debugSplatCommand}",
+            "args": [
+                "${workspaceRoot}"
+            ],
+            "problemMatcher": [],
+            "dependsOn": [
+                "Compile"
+            ],
+            "options": {
+                "localHostPort": "8216",
+                "internalPort": "9216",
+                "boardName": "MonKey",
+                "boardVisuPath": "${config:ac6-splat.splatInstallDir}/templates",
+                "renodePath": "${config:ac6-splat.splatInstallDir}/renode/renode"
+            },
+            "group": {
+                "isDefault": true
+            }
+        }
+    ]
+}
