@@ -4,3 +4,6 @@
 [submodule "nrfx"]
 	path = third-party/nrfx
 	url = https://github.com/nordicsemi/nrfx
+[submodule "CMSIS_6"]
+	path = third-party/CMSIS_6
+	url = https://github.com/ARM-software/CMSIS_6.git
